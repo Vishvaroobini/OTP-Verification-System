@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification System</title>
+  <link rel="shortcut icon" href="./bank.jpg" type="image/x-icon">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #0984e3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      color: #0984e3;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #74b9ff;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #0984e3;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #74b9ff;
+    }
+    .otp-display {
+      margin: 15px 0;
+      font-weight: bold;
+      color: #2d3436;
+      display: none;
+    }
+    .message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>OTP Verification</h2>
+    <input type="text" id="email" placeholder="Enter your email">
+    <button onclick="generateOTP()">Generate OTP</button>
+    <div class="otp-display" id="otpDisplay"></div>
+    <input type="text" id="userOtp" placeholder="Enter OTP">
+    <button onclick="verifyOTP()">Verify OTP</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    let generatedOTP = "";
+
+    function generateOTP() {
+      generatedOTP = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("otpDisplay").innerText = "Your OTP: " + generatedOTP;
+      document.getElementById("otpDisplay").style.display = "block";
+      document.getElementById("message").innerText = "";
+    }
+
+    function verifyOTP() {
+      const userOtp = document.getElementById("userOtp").value;
+      const msg = document.getElementById("message");
+
+      if (userOtp === generatedOTP.toString()) {
+        msg.innerText = "✅ OTP Verified Successfully!";
+        msg.style.color = "green";
+      } else {
+        msg.innerText = "❌ Invalid OTP. Try Again!";
+        msg.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
+
+
